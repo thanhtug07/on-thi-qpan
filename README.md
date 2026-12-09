@@ -1,13 +1,11 @@
 # Ôn Thi Trắc Nghiệm QPAN (Học Phần 1 & Học Phần 2)
 
-Trang web ôn tập và thi thử trắc nghiệm trực tuyến với toàn bộ câu hỏi và đáp án nguyên văn từ hai học phần:
+Link trực tiếp: https://thanhtug07.github.io/on-thi-qpan/
 
-- **Tab Học phần 1**: 465 câu hỏi (Bài A1 – A11)
-- **Tab Học phần 2**: 190 câu hỏi (Bài B1 – B7)
+- **Học phần 1**: 465 câu hỏi nguyên văn (Bài A1 – A11)
+- **Học phần 2**: 190 câu hỏi nguyên văn (Bài B1 – B7)
 
-## Tính năng chính
-- **2 Tab Học phần riêng biệt** (Học phần 1 & Học phần 2), lưu tiến độ độc lập trên trình duyệt.
-- **Chế độ Ôn tập**: Chấm điểm tức thì, hiển thị rõ đáp án đúng/sai, lọc theo Bài học, trạng thái (chưa làm / sai / đánh dấu), tìm kiếm từ khóa và đảo câu hỏi.
-- **Chế độ Thi thử**: Tạo đề ngẫu nhiên 30/40/50/60/100 câu hoặc toàn bộ bài, có đồng hồ đếm ngược, chấm điểm thang 10 và lọc xem lại câu sai.
-- **Chế độ Xem đáp án**: Tra cứu nhanh toàn bộ ngân hàng câu hỏi kèm đáp án chuẩn.
-- **Phím tắt**: `A`–`D` (hoặc `1`–`4`) để chọn đáp án, `←` / `→` để chuyển câu, `S` để đánh dấu.
+## Tính năng
+- **Ôn tập**: Hiển thị trọn bộ toàn bộ câu hỏi của bài đang lọc trên một danh sách cuộn mượt; thay sơ đồ câu hỏi bằng thẻ thống kê **Chưa làm / Câu sai / Làm đúng** bấm vào xem chi tiết theo từng bài hoặc từng câu sai để làm lại ngay.
+- **Thi thử**: Chọn nhanh **100 câu**, **150 câu** hoặc **Toàn bộ**, có đồng hồ đếm ngược, sơ đồ câu hỏi và chấm điểm thang 10.
+- **Xem đáp án**: Danh sách tra cứu nhanh có bộ lọc chỉ hiện đáp án đúng.
