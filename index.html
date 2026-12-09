@@ -171,15 +171,23 @@
 
         <!-- 3 Explicit Question Count Options: 100 / 150 / Toàn bộ -->
         <div class="exam-preset-grid" role="radiogroup" aria-label="Chọn loại đề thi">
-          <button type="button" class="preset-card active" data-count="100" id="preset-100">
+          <button type="button" class="preset-card active" data-count="50" id="preset-50">
+            <span class="preset-num">50 câu</span>
+            <span class="preset-note" id="presetNote50">Đề nhanh 50 câu</span>
+          </button>
+          <button type="button" class="preset-card" data-count="75" id="preset-75">
+            <span class="preset-num">75 câu</span>
+            <span class="preset-note" id="presetNote75">Đề vừa 75 câu</span>
+          </button>
+          <button type="button" class="preset-card" data-count="100" id="preset-100">
             <span class="preset-num">100 câu</span>
-            <span class="preset-note" id="presetNote100">Đề chuẩn 100 câu ngẫu nhiên</span>
+            <span class="preset-note" id="presetNote100">Đề chuẩn 100 câu</span>
           </button>
           <button type="button" class="preset-card" data-count="150" id="preset-150">
             <span class="preset-num">150 câu</span>
-            <span class="preset-note" id="presetNote150">Đề nâng cao 150 câu ngẫu nhiên</span>
+            <span class="preset-note" id="presetNote150">Đề nâng cao 150 câu</span>
           </button>
-          <button type="button" class="preset-card" data-count="all" id="preset-all">
+          <button type="button" class="preset-card preset-card-all" data-count="all" id="preset-all">
             <span class="preset-num">Toàn bộ</span>
             <span class="preset-note" id="presetNoteAll">Toàn bộ 465 câu đang lọc</span>
           </button>
@@ -194,12 +202,17 @@
             <input type="checkbox" id="examShuffleOpts" checked />
             <span>Đảo vị trí đáp án A, B, C, D</span>
           </label>
+          <label class="exam-toggle">
+            <input type="checkbox" id="examAutoNext" checked />
+            <span>Tự động chuyển câu khi chọn đáp án</span>
+          </label>
         </div>
 
         <div class="exam-time-row">
           <label class="field-select field-select-full">
             <span class="field-label">Thời gian</span>
             <select id="examTimeSelect">
+              <option value="30">30 phút</option>
               <option value="45">45 phút</option>
               <option value="60" selected>60 phút</option>
               <option value="90">90 phút</option>
@@ -215,16 +228,17 @@
     <!-- Active Exam Bar -->
     <section class="exam-bar hidden" id="examBar">
       <div class="exam-bar-left">
-        <strong id="examBarTitle">Thi thử · 100 câu</strong>
-        <span class="exam-pill" id="examAnsweredText">Đã chọn 0 / 100</span>
+        <strong id="examBarTitle">Thi thử · 50 câu</strong>
+        <span class="exam-pill" id="examAnsweredText">Đã chọn 0 / 50</span>
         <span class="exam-shuffle-tag hidden" id="examShuffleTag">Đảo câu &amp; đáp án</span>
       </div>
       <div class="exam-bar-right">
+        <button type="button" class="auto-next-pill active" id="examAutoNextLiveBtn" title="Bật/tắt tự động chuyển câu sau khi chọn đáp án">Tự chuyển: Bật</button>
         <div class="timer-badge" id="examTimerBadge">
           <span id="examTimerText">60:00</span>
         </div>
         <button type="button" class="btn-primary btn-sm" id="submitExamBtn">Nộp bài</button>
-        <button type="button" class="btn-ghost btn-sm" id="exitExamBtn">Đề mới</button>
+        <button type="button" class="btn-ghost btn-sm" id="exitExamBtn">Thoát thi</button>
       </div>
     </section>
 
