@@ -773,7 +773,7 @@ body {
    ========================================================================== */
 
 .exam-setup-card {
-  max-width: 760px;
+  max-width: 860px;
   margin: 0 auto;
   background: #fff;
   border: 1px solid var(--border);
@@ -809,8 +809,8 @@ body {
 
 .exam-preset-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
   margin-bottom: 18px;
 }
 
@@ -820,7 +820,7 @@ body {
   background: var(--bg-soft);
   border: 2px solid var(--border);
   border-radius: 15px;
-  padding: 16px;
+  padding: 14px 13px;
   cursor: pointer;
   font-family: inherit;
   display: flex;
@@ -838,15 +838,16 @@ body {
 }
 
 .preset-num {
-  font-size: 1.25rem;
+  font-size: 1.18rem;
   font-weight: 800;
   color: var(--blue-700);
 }
 
 .preset-note {
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 500;
   color: var(--ink-3);
+  line-height: 1.35;
 }
 
 .exam-options-row {
@@ -919,6 +920,140 @@ body {
   background: #e0f2fe;
   padding: 4px 10px;
   border-radius: 999px;
+}
+
+.auto-next-pill {
+  appearance: none;
+  border: 1.5px solid var(--border-strong);
+  background: #fff;
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all var(--ease);
+  white-space: nowrap;
+}
+
+.auto-next-pill.active {
+  background: var(--blue-50);
+  border-color: var(--blue-600);
+  color: var(--blue-700);
+}
+
+/* ==========================================================================
+   FULLSCREEN IMMERSIVE EXAM MODE (Enlarged, Clear, Full Viewport Coverage)
+   ========================================================================== */
+
+body.exam-fullscreen .hero-row,
+body.exam-fullscreen .site-footer {
+  display: none !important;
+}
+
+body.exam-fullscreen .topbar-inner {
+  min-height: 54px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+body.exam-fullscreen .container {
+  max-width: 100%;
+  padding: 0 clamp(14px, 2.8vw, 34px);
+}
+
+body.exam-fullscreen .main-shell {
+  padding-top: 12px;
+  padding-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+body.exam-fullscreen .exam-bar {
+  margin-bottom: 14px;
+  padding: 11px 18px;
+}
+
+body.exam-fullscreen .exam-workspace {
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 20px;
+  flex: 1;
+  align-items: stretch;
+}
+
+body.exam-fullscreen #examQuestionCard {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 156px);
+  border-width: 1.5px;
+}
+
+body.exam-fullscreen #examQuestionCard .question-header {
+  padding: 22px clamp(20px, 3vw, 36px) 0;
+}
+
+body.exam-fullscreen #examQuestionCard .q-index-badge {
+  font-size: 0.96rem;
+  padding: 6px 16px;
+}
+
+body.exam-fullscreen #examQuestionCard .q-chapter-line {
+  padding: 12px clamp(20px, 3vw, 36px) 0;
+  font-size: 0.86rem;
+}
+
+body.exam-fullscreen #examQuestionCard .question-stem {
+  padding: 18px clamp(20px, 3vw, 36px) 24px;
+  font-size: clamp(1.24rem, 2vw, 1.54rem);
+  line-height: 1.58;
+  letter-spacing: -0.01em;
+}
+
+body.exam-fullscreen #examQuestionCard .options-list {
+  padding: 0 clamp(20px, 3vw, 36px) 24px;
+  gap: 14px;
+  flex: 1;
+}
+
+body.exam-fullscreen #examQuestionCard .option-btn {
+  padding: 18px 20px;
+  border-width: 2px;
+  border-radius: 16px;
+  gap: 16px;
+}
+
+body.exam-fullscreen #examQuestionCard .option-letter {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  font-size: 1.05rem;
+}
+
+body.exam-fullscreen #examQuestionCard .option-text {
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  line-height: 1.55;
+  padding-top: 4px;
+}
+
+body.exam-fullscreen #examQuestionCard .feedback-banner {
+  margin: 0 clamp(20px, 3vw, 36px) 20px;
+  padding: 15px 18px;
+}
+
+body.exam-fullscreen #examQuestionCard .question-footer {
+  margin-top: auto;
+  padding: 16px clamp(20px, 3vw, 36px);
+}
+
+body.exam-fullscreen #examQuestionCard .btn-nav {
+  padding: 12px 22px;
+  font-size: 0.96rem;
+}
+
+body.exam-fullscreen .navigator-panel {
+  top: 72px;
+  max-height: calc(100vh - 92px);
 }
 
 .timer-badge {
@@ -1427,9 +1562,24 @@ body {
   .option-text { font-size: 0.93rem; }
 
   .exam-setup-card { padding: 18px 16px; }
-  .exam-preset-grid { grid-template-columns: 1fr; gap: 10px; }
+  .exam-preset-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .preset-card-all { grid-column: 1 / -1; }
   .exam-options-row { flex-direction: column; align-items: stretch; }
   .exam-time-row { grid-template-columns: 1fr; }
+
+  body.exam-fullscreen .topbar-inner { padding-top: 6px; padding-bottom: 6px; }
+  body.exam-fullscreen .course-tabs { display: none; }
+  body.exam-fullscreen .container { padding: 0 10px; }
+  body.exam-fullscreen #examQuestionCard { min-height: calc(100dvh - 148px); }
+  body.exam-fullscreen #examQuestionCard .question-stem { font-size: 1.15rem; padding: 14px 16px 18px; }
+  body.exam-fullscreen #examQuestionCard .options-list { padding: 0 14px 18px; gap: 11px; }
+  body.exam-fullscreen #examQuestionCard .option-btn { padding: 14px 13px; gap: 12px; }
+  body.exam-fullscreen #examQuestionCard .option-letter { width: 34px; height: 34px; font-size: 0.95rem; }
+  body.exam-fullscreen #examQuestionCard .option-text { font-size: 1rem; padding-top: 3px; }
+  body.exam-fullscreen #examQuestionCard .question-footer { padding: 12px 14px; }
+  body.exam-fullscreen #examQuestionCard .btn-nav { padding: 11px 16px; font-size: 0.92rem; }
+  body.exam-fullscreen .exam-bar { padding: 10px 12px; gap: 8px; }
+  body.exam-fullscreen .exam-shuffle-tag { display: none; }
 
   .exam-result-card { padding: 18px 14px; }
   .result-top-grid { grid-template-columns: 1fr; gap: 16px; }
