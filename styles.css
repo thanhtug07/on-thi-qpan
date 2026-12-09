@@ -1,5 +1,5 @@
 /* ==========================================================================
-   QPAN Study — Clean, Balanced, High-Contrast Blue & White UI/UX
+   QPAN Study v6 — Bug-Fixed, Balanced, High-Contrast Blue & White UI/UX
    ========================================================================== */
 
 :root {
@@ -38,6 +38,7 @@
 
   --amber-600: #d97706;
   --amber-500: #f59e0b;
+  --amber-100: #fef3c7;
   --amber-50: #fffbeb;
 
   --radius-xl: 20px;
@@ -230,11 +231,10 @@ body {
   white-space: nowrap;
 }
 
-.mode-btn:hover:not(.active) { background: var(--blue-50); color: var(--blue-700); }
 .mode-btn.active { background: var(--blue-600); color: #fff; box-shadow: 0 4px 12px -4px rgba(29, 92, 229, 0.45); }
 
 /* ==========================================================================
-   Compact Toolbar
+   Compact Toolbar (Single-line Select — No Text Wrap!)
    ========================================================================== */
 
 .toolbar {
@@ -249,7 +249,7 @@ body {
 .toolbar-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
 .field-select {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 8px;
   background: var(--bg-soft);
@@ -257,11 +257,16 @@ body {
   border-radius: 11px;
   padding: 0 10px 0 12px;
   height: 42px;
-  flex: 1 1 250px;
+  flex: 1 1 260px;
   min-width: 0;
+  overflow: hidden;
 }
 
-.field-compact { flex: 0 1 210px; }
+.field-compact {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 210px;
+}
 
 .field-label {
   font-size: 0.74rem;
@@ -276,12 +281,17 @@ body {
   border: none;
   background: transparent;
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--ink-1);
   outline: none;
-  width: 100%;
+  flex: 1;
   min-width: 0;
+  height: 100%;
+  line-height: 40px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   cursor: pointer;
 }
 
@@ -347,9 +357,7 @@ body {
   white-space: nowrap;
 }
 
-.chip-btn:hover { border-color: var(--blue-500); color: var(--blue-700); background: var(--blue-50); }
 .chip-btn.active { background: var(--blue-600); border-color: var(--blue-600); color: #fff; }
-.chip-danger:hover { border-color: #fca5a5; background: var(--red-50); color: var(--red-600); }
 
 .switch-pill {
   display: inline-flex;
@@ -365,12 +373,13 @@ body {
   color: var(--blue-900);
   cursor: pointer;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .switch-pill input { accent-color: var(--blue-600); width: 17px; height: 17px; cursor: pointer; }
 
 /* ==========================================================================
-   PRACTICE MODE (Full Width Balanced Container)
+   PRACTICE MODE
    ========================================================================== */
 
 .practice-shell,
@@ -398,8 +407,6 @@ body {
   box-shadow: var(--shadow-sm);
   transition: all var(--ease);
 }
-
-.study-stat-card:hover { transform: translateY(-1px); border-color: var(--blue-500); }
 
 .st-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .st-label { font-size: 0.82rem; font-weight: 700; color: var(--ink-2); }
@@ -452,13 +459,7 @@ body {
 .detail-head p { margin: 2px 0 0; font-size: 0.8rem; color: var(--ink-3); }
 .detail-head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-.detail-body {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-height: 340px;
-  overflow-y: auto;
-}
+.detail-body { display: flex; flex-direction: column; gap: 8px; max-height: 340px; overflow-y: auto; }
 
 .detail-chapter-row {
   display: flex;
@@ -476,7 +477,6 @@ body {
   transition: all var(--ease);
 }
 
-.detail-chapter-row:hover { border-color: var(--blue-500); background: var(--blue-50); }
 .detail-ch-name { font-size: 0.86rem; font-weight: 700; color: var(--ink-1); }
 .detail-ch-badge { font-size: 0.76rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
 .badge-blue { background: var(--blue-100); color: var(--blue-700); }
@@ -586,10 +586,8 @@ body {
   gap: 12px;
   font-family: inherit;
   color: var(--ink-1);
-  transition: all var(--ease);
+  transition: background var(--ease), border-color var(--ease), box-shadow var(--ease);
 }
-
-.option-btn:hover:not(:disabled) { border-color: var(--blue-500); background: var(--blue-50); }
 
 .option-letter {
   width: 30px;
@@ -637,7 +635,7 @@ body {
 .option-btn:disabled { cursor: default; }
 
 /* ==========================================================================
-   EXAM SETUP CARD (Clean, Zero Fluff, Auto-Shuffle Default)
+   EXAM SETUP CARD (Single-Row Footer on Desktop!)
    ========================================================================== */
 
 .exam-setup-card {
@@ -692,8 +690,6 @@ body {
   transition: all var(--ease);
 }
 
-.preset-card:hover { border-color: var(--blue-500); background: #fff; transform: translateY(-1px); }
-
 .preset-card.active {
   background: linear-gradient(155deg, #eff6ff, #ffffff);
   border-color: var(--blue-600);
@@ -709,15 +705,19 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  flex-wrap: wrap;
   padding-top: 16px;
   border-top: 1px solid var(--border);
 }
 
-.exam-controls-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.exam-controls-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
 
 /* ==========================================================================
-   ACTIVE EXAM MODE (Clean Distraction-Free Centered Stage — No Dead Void)
+   ACTIVE EXAM MODE (Clean Distraction-Free Centered Stage)
    ========================================================================== */
 
 body.exam-focus #mainTopbar,
@@ -750,12 +750,19 @@ body.exam-focus .main-shell {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
+  gap: 12px;
   box-shadow: var(--shadow-md);
 }
 
-.exam-bar-left, .exam-bar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.exam-bar-top,
+.exam-bar-info,
+.exam-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.exam-bar-top { flex: 1; justify-content: space-between; }
 
 .exam-pill {
   font-size: 0.82rem;
@@ -764,6 +771,7 @@ body.exam-focus .main-shell {
   background: var(--blue-50);
   padding: 4px 11px;
   border-radius: 999px;
+  white-space: nowrap;
 }
 
 .auto-next-pill {
@@ -793,6 +801,7 @@ body.exam-focus .main-shell {
   padding: 6px 11px;
   border-radius: 9px;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .timer-badge {
@@ -803,11 +812,11 @@ body.exam-focus .main-shell {
   font-weight: 800;
   font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .timer-badge.timer-warn { background: var(--red-600); }
 
-/* Balanced 2-Column Exam Workspace (Content-Hugging — No Empty Void!) */
 .exam-workspace {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 292px;
@@ -821,6 +830,7 @@ body.exam-focus .main-shell {
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-md);
   overflow: hidden;
+  scroll-margin-top: 90px;
 }
 
 .card-progress-track { height: 5px; background: var(--blue-50); }
@@ -986,6 +996,7 @@ body.exam-focus .main-shell {
 .q-cell.cell-selected { background: var(--blue-100); border-color: var(--blue-500); color: var(--blue-800); }
 .q-cell.cell-correct { background: var(--green-50); border-color: #6ee7b7; color: var(--green-700); }
 .q-cell.cell-wrong { background: var(--red-50); border-color: #fca5a5; color: var(--red-700); }
+.q-cell.cell-skipped { background: var(--amber-50); border-color: #fcd34d; color: var(--amber-600); }
 .q-cell.cell-current { background: var(--blue-600) !important; border-color: var(--blue-700) !important; color: #fff !important; }
 .q-cell.cell-bookmarked::after { content: ''; position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--amber-500); }
 
@@ -1046,7 +1057,7 @@ body.exam-focus .main-shell {
 .r-pill { font-size: 0.8rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; }
 .r-correct { background: var(--green-100); color: var(--green-700); }
 .r-wrong { background: var(--red-100); color: var(--red-700); }
-.r-skip { background: var(--blue-100); color: var(--blue-800); }
+.r-skip { background: var(--amber-100); color: var(--amber-600); }
 .rank-next-note { font-size: 0.82rem; font-weight: 600; color: var(--ink-3); margin-bottom: 12px; }
 .result-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
@@ -1119,6 +1130,35 @@ body.exam-focus .main-shell {
 .review-opt strong { color: var(--blue-800); flex-shrink: 0; }
 .review-opt.is-answer { background: var(--green-50); border-color: #6ee7b7; color: var(--green-700); font-weight: 700; }
 .review-opt.is-answer strong { color: var(--green-700); }
+
+/* ==========================================================================
+   Custom Confirmation Modal (Works in ALL browsers & in-app webviews)
+   ========================================================================== */
+
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 29, 55, 0.48);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.modal-card {
+  width: min(420px, 100%);
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 22px 24px;
+  box-shadow: 0 24px 48px -12px rgba(10, 29, 55, 0.28);
+}
+
+.modal-title { margin: 0 0 8px; font-size: 1.12rem; font-weight: 800; color: var(--blue-950); }
+.modal-desc { margin: 0 0 20px; font-size: 0.92rem; color: var(--ink-2); line-height: 1.55; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
 
 /* ==========================================================================
    Shared Buttons, Empty State, Toast, Scroll-to-Top, Footer
@@ -1233,6 +1273,20 @@ body.exam-focus .main-shell {
 }
 
 /* ==========================================================================
+   Pointer-Only Hover States (Prevents Sticky Ghost-Hover on iPhone/Android!)
+   ========================================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  .mode-btn:hover:not(.active) { background: var(--blue-50); color: var(--blue-700); }
+  .chip-btn:hover { border-color: var(--blue-500); color: var(--blue-700); background: var(--blue-50); }
+  .chip-danger:hover { border-color: #fca5a5; background: var(--red-50); color: var(--red-600); }
+  .study-stat-card:hover { transform: translateY(-1px); border-color: var(--blue-500); }
+  .detail-chapter-row:hover { border-color: var(--blue-500); background: var(--blue-50); }
+  .option-btn:hover:not(:disabled) { border-color: var(--blue-500); background: var(--blue-50); }
+  .preset-card:hover { border-color: var(--blue-500); background: #fff; transform: translateY(-1px); }
+}
+
+/* ==========================================================================
    Responsive: Tablet, iPhone & Android
    ========================================================================== */
 
@@ -1270,7 +1324,8 @@ body.exam-focus .main-shell {
   .field-select select,
   .field-search input { font-size: 16px; }
 
-  .field-select, .field-search, .field-compact { height: 44px; flex: 1 1 100%; }
+  .field-select, .field-search { height: 44px; flex: 1 1 100%; }
+  .field-compact { min-width: 0; width: 100%; flex: 1 1 100%; }
   .toolbar-actions { width: 100%; }
   .chip-btn { flex: 1; height: 42px; }
 
@@ -1287,20 +1342,38 @@ body.exam-focus .main-shell {
   .exam-preset-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .preset-card-all { grid-column: 1 / -1; flex-direction: row; justify-content: center; gap: 8px; padding: 12px; }
   .exam-setup-footer { flex-direction: column; align-items: stretch; }
-  .exam-controls-left { width: 100%; }
-  .switch-pill { flex: 1; justify-content: center; }
+  .exam-controls-left { flex-direction: column; align-items: stretch; width: 100%; }
+  .switch-pill { justify-content: center; }
   .btn-lg { width: 100%; height: 46px; }
 
-  .exam-bar { top: 6px; padding: 10px 12px; gap: 8px; }
+  /* Compact 2-row sticky Exam Bar on Mobile (~78px instead of 138px!) */
+  .exam-bar {
+    top: 6px;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px 10px;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  .exam-bar-top { width: 100%; }
+  .exam-bar-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    gap: 6px;
+  }
+  .auto-next-pill { text-align: center; padding: 6px 8px; font-size: 0.74rem; }
+  .mobile-map-btn, .exam-bar .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+
   .question-header, .q-chapter-line, .question-stem, .options-list, .question-footer {
     padding-left: 15px;
     padding-right: 15px;
   }
   .feedback-banner { margin-left: 15px; margin-right: 15px; }
-  .question-stem { font-size: 1.1rem; padding-top: 12px; padding-bottom: 16px; }
-  #examQuestionCard .option-btn { padding: 14px 13px; gap: 11px; }
+  .question-stem { font-size: 1.08rem; padding-top: 12px; padding-bottom: 15px; }
+  #examQuestionCard .option-btn { padding: 13px 12px; gap: 10px; }
   #examQuestionCard .option-letter { width: 32px; height: 32px; font-size: 0.92rem; }
-  #examQuestionCard .option-text { font-size: 0.98rem; padding-top: 3px; }
+  #examQuestionCard .option-text { font-size: 0.96rem; padding-top: 2px; }
 
   .exam-result-card { padding: 16px 14px; }
   .result-top-grid { grid-template-columns: 1fr; gap: 14px; }
