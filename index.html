@@ -185,6 +185,17 @@
           </button>
         </div>
 
+        <div class="exam-options-row">
+          <label class="exam-toggle">
+            <input type="checkbox" id="examShuffleQ" checked />
+            <span>Đảo thứ tự câu hỏi</span>
+          </label>
+          <label class="exam-toggle">
+            <input type="checkbox" id="examShuffleOpts" checked />
+            <span>Đảo vị trí đáp án A, B, C, D</span>
+          </label>
+        </div>
+
         <div class="exam-time-row">
           <label class="field-select field-select-full">
             <span class="field-label">Thời gian</span>
@@ -206,6 +217,7 @@
       <div class="exam-bar-left">
         <strong id="examBarTitle">Thi thử · 100 câu</strong>
         <span class="exam-pill" id="examAnsweredText">Đã chọn 0 / 100</span>
+        <span class="exam-shuffle-tag hidden" id="examShuffleTag">Đảo câu &amp; đáp án</span>
       </div>
       <div class="exam-bar-right">
         <div class="timer-badge" id="examTimerBadge">
@@ -216,25 +228,35 @@
       </div>
     </section>
 
-    <!-- Exam Result Summary -->
+    <!-- Exam Result & Ranking Showcase -->
     <section class="exam-result-card hidden" id="examResultCard">
-      <div class="result-score-ring">
-        <div class="score-value" id="resultScore">0</div>
-        <div class="score-caption">Điểm hệ 10</div>
-      </div>
-      <div class="result-details">
-        <h2 id="resultHeadline">Hoàn thành bài thi!</h2>
-        <p id="resultSubline"></p>
-        <div class="result-pills">
-          <span class="r-pill r-correct" id="resCorrectPill">Đúng: 0</span>
-          <span class="r-pill r-wrong" id="resWrongPill">Sai: 0</span>
-          <span class="r-pill r-skip" id="resSkipPill">Bỏ trống: 0</span>
+      <div class="result-top-grid">
+        <div class="rank-emblem-box" id="rankEmblemBox">
+          <div class="rank-svg-wrap" id="rankSvgWrap"></div>
+          <span class="rank-tier-pill" id="rankTierPill">VÀNG</span>
+          <div class="rank-score-line"><strong id="resultScore">0</strong><span>/ 10 điểm</span></div>
+        </div>
+
+        <div class="result-details">
+          <span class="rank-eval-eyebrow" id="rankEvalEyebrow">Đánh giá trình độ</span>
+          <h2 id="resultHeadline">Hoàn thành bài thi!</h2>
+          <p class="rank-quote" id="rankQuote"></p>
+          <p class="result-subline" id="resultSubline"></p>
+          <div class="result-pills">
+            <span class="r-pill r-correct" id="resCorrectPill">Đúng: 0</span>
+            <span class="r-pill r-wrong" id="resWrongPill">Sai: 0</span>
+            <span class="r-pill r-skip" id="resSkipPill">Bỏ trống: 0</span>
+          </div>
+          <div class="rank-next-note" id="rankNextNote"></div>
+          <div class="result-actions">
+            <button type="button" class="btn-secondary" id="reviewWrongExamBtn">Xem chỉ câu sai</button>
+            <button type="button" class="btn-primary" id="retakeExamBtn">Thi đề mới</button>
+          </div>
         </div>
       </div>
-      <div class="result-actions">
-        <button type="button" class="btn-secondary" id="reviewWrongExamBtn">Xem chỉ câu sai</button>
-        <button type="button" class="btn-primary" id="retakeExamBtn">Thi đề mới</button>
-      </div>
+
+      <!-- 8-Tier Ranking Ladder -->
+      <div class="rank-ladder" id="rankLadder" aria-label="Bảng bậc xếp hạng trình độ"></div>
     </section>
 
     <!-- Active Exam Workspace (Question Card + Question Navigator Map Sidebar) -->
